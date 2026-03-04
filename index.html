@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>楽曲制作管理アプリ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>🎵 楽曲制作管理</h1>
+        <p>曲ごとの進捗・期限・タスクをひと目で管理</p>
+      </header>
+
+      <section class="card">
+        <h2>新しい楽曲を追加</h2>
+        <form id="song-form" class="grid-form">
+          <label>
+            曲名
+            <input type="text" id="title" required placeholder="例: Midnight Drive" />
+          </label>
+          <label>
+            アーティスト / プロジェクト
+            <input type="text" id="artist" required placeholder="例: Signo Project" />
+          </label>
+          <label>
+            期限
+            <input type="date" id="deadline" required />
+          </label>
+          <label>
+            ステータス
+            <select id="status">
+              <option value="作曲中">作曲中</option>
+              <option value="編曲中">編曲中</option>
+              <option value="ミックス中">ミックス中</option>
+              <option value="マスタリング中">マスタリング中</option>
+              <option value="完了">完了</option>
+            </select>
+          </label>
+          <label class="full">
+            メモ
+            <textarea id="memo" rows="3" placeholder="方向性・参考曲・TODOなど"></textarea>
+          </label>
+          <button type="submit">楽曲を追加</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>制作中の楽曲一覧</h2>
+          <button id="clear-completed" class="danger" type="button">完了曲を削除</button>
+        </div>
+        <ul id="song-list" class="song-list"></ul>
+        <p id="empty-state" class="empty">まだ楽曲がありません。まず1曲追加してみましょう！</p>
+      </section>
+    </main>
+
+    <template id="song-item-template">
+      <li class="song-item">
+        <div>
+          <h3 class="song-title"></h3>
+          <p class="song-meta"></p>
+          <p class="song-memo"></p>
+        </div>
+        <div class="actions">
+          <select class="status-select">
+            <option value="作曲中">作曲中</option>
+            <option value="編曲中">編曲中</option>
+            <option value="ミックス中">ミックス中</option>
+            <option value="マスタリング中">マスタリング中</option>
+            <option value="完了">完了</option>
+          </select>
+          <button class="delete" type="button">削除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
